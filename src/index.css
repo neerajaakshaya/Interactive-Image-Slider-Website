@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #D96B43;
+  --color-light-primary: #112E58;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #2B4570;
+  --color-light-on-primary-container: #9AB3E5;
+  --color-light-secondary: #A0401C;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FE875D;
+  --color-light-on-secondary-container: #722200;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-background: #FAF9FD;
+  --color-light-on-background: #1A1B1F;
+  --color-light-surface: #FAF9FD;
+  --color-light-surface-dim: #DAD9DE;
+  --color-light-surface-bright: #FAF9FD;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F4F3F7;
+  --color-light-surface-container: #EFEDF1;
+  --color-light-surface-container-high: #E9E7EC;
+  --color-light-surface-container-highest: #E3E2E6;
+  --color-light-on-surface: #1A1B1F;
+  --color-light-surface-variant: #E0E2EC;
+  --color-light-on-surface-variant: #44474F;
+  --color-light-outline: #747780;
+  --color-light-outline-variant: #C4C6D0;
+  --color-light-inverse-surface: #2F3034;
+  --color-light-inverse-on-surface: #F1F0F4;
+  --color-light-scrim: #000000;
+
+  --color-dark-primary: #AEC7FA;
+  --color-dark-on-primary: #13305A;
+  --color-dark-primary-container: #2B4570;
+  --color-dark-on-primary-container: #9AB3E5;
+  --color-dark-secondary: #FFB59C;
+  --color-dark-on-secondary: #5C1900;
+  --color-dark-background: #121316;
+  --color-dark-on-background: #E3E2E6;
+  --color-dark-surface: #121316;
+  --color-dark-surface-container-high: #292A2D;
+  --color-dark-on-surface: #E3E2E6;
+  --color-dark-on-surface-variant: #C4C6D0;
+  --color-dark-outline-variant: #44474F;
+
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-headline: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-title: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-label: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--color-light-background);
+    color: var(--color-light-on-background);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider-track,
+  .slide-caption,
+  .slide-image {
+    transition-duration: 0ms !important;
+    transition-delay: 0ms !important;
+  }
+}

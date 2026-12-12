@@ -1,0 +1,747 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solstice Archive — Editorial Image Slider</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="363d77fae96e1412===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D96B43',
+        'light-primary': '#112E58',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2B4570',
+        'light-on-primary-container': '#9AB3E5',
+        'light-secondary': '#A0401C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE875D',
+        'light-on-secondary-container': '#722200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FAF9FD',
+        'light-on-background': '#1A1B1F',
+        'light-surface': '#FAF9FD',
+        'light-surface-dim': '#DAD9DE',
+        'light-surface-bright': '#FAF9FD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F7',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EC',
+        'light-surface-container-highest': '#E3E2E6',
+        'light-on-surface': '#1A1B1F',
+        'light-surface-variant': '#E0E2EC',
+        'light-on-surface-variant': '#44474F',
+        'light-outline': '#747780',
+        'light-outline-variant': '#C4C6D0',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F1F0F4',
+        'light-scrim': '#000000',
+        'dark-primary': '#AEC7FA',
+        'dark-on-primary': '#13305A',
+        'dark-primary-container': '#2B4570',
+        'dark-on-primary-container': '#9AB3E5',
+        'dark-secondary': '#FFB59C',
+        'dark-on-secondary': '#5C1900',
+        'dark-secondary-container': '#832C07',
+        'dark-on-secondary-container': '#FFA080',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E6',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E11',
+        'dark-surface-container-low': '#1A1B1F',
+        'dark-surface-container': '#1E1F23',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343538',
+        'dark-on-surface': '#E3E2E6',
+        'dark-surface-variant': '#44474F',
+        'dark-on-surface-variant': '#C4C6D0',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#44474F',
+        'dark-inverse-surface': '#E3E2E6',
+        'dark-inverse-on-surface': '#2F3034',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'slide-transition': '550ms',
+        'caption-enter': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'slide-transition': '0ms',
+        'caption-enter': '120ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'slide-transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'caption-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;family=Space+Mono:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slider-track,
+      .slide-caption,
+      .slide-image {
+        transition-duration: 0ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background antialiased selection:bg-light-primary selection:text-light-on-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-lg lg:px-page-margin h-16 md:h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#home" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tracking-tight">Solstice Archive</span>
+        </a>
+
+        <!-- Desktop & Tablet Navigation -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#home" class="inline-flex items-center gap-gutter-xs py-gutter-xs border-b-2 border-accent text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="#gallery" class="inline-flex items-center py-gutter-xs border-b-2 border-transparent text-light-on-surface-variant hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Gallery</span>
+          </a>
+          <a href="#about" class="inline-flex items-center py-gutter-xs border-b-2 border-transparent text-light-on-surface-variant hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">About</span>
+          </a>
+          <a href="#contact" class="inline-flex items-center py-gutter-xs border-b-2 border-transparent text-light-on-surface-variant hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Navigation -->
+      <nav id="mobile-nav" aria-label="Mobile navigation" hidden class="md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="#home" class="mobile-nav-link px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low text-light-primary font-label text-label-lg">Home</a>
+        <a href="#gallery" class="mobile-nav-link px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">Gallery</a>
+        <a href="#about" class="mobile-nav-link px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">About</a>
+        <a href="#contact" class="mobile-nav-link px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">Contact</a>
+      </nav>
+    </header>
+
+    <main id="home" class="flex-1">
+      <!-- Large Hero Section with Full-Width Image Slider -->
+      <section class="w-full pt-gutter-md pb-gutter-xl md:pt-gutter-lg lg:pb-section">
+        <!-- COMPONENT: carousel-default -->
+        <div id="hero-carousel" aria-label="Featured desert and mineral photography" aria-roledescription="carousel" data-component-id="carousel-default" data-component-type="carousel" data-component-variant="default" class="w-full">
+          <!-- Full-Width Slider Frame -->
+          <div class="relative w-full overflow-hidden bg-light-inverse-surface border-y border-light-outline-variant">
+            <!-- Sliding Track -->
+            <div id="slider-track" aria-live="polite" class="slider-track flex w-full touch-pan-y transition-transform duration-slide-transition ease-slide-transition" style="transform: translateX(0%);">
+              <!-- Slide 1 -->
+              <article role="group" aria-roledescription="slide" aria-label="1 of 5" class="relative w-full shrink-0 min-h-[440px] sm:min-h-[520px] lg:min-h-[640px] flex items-end overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwvp1q-DxPRJISTN2hwS4ZXRSKztGHZyZT50dk9XgikHfkuHrHQyyyoe1xEgCNY0liefly0bdHRWQsDdXZMf-ziUJUBSsi_F-ubTNb0NqCacr2PaaAOwDbldGzLYZxeCrOJlcXDpT98XxTFWlCKi-9ULfjLnMLTokh6jpBBXLmZl5hBkYubbXRFJGAtt_PsuZHGaNyml68LVd1bh_Azazy-x_qfrXZryKmNp1mkARqbgCUhcwWt6MA8w" alt="Sweeping terracotta sand dunes in the Namib Desert at first dawn light" loading="eager" decoding="async" class="slide-image absolute inset-0 w-full h-full object-cover scale-100 transition-transform duration-slide-transition ease-slide-transition" data-stitch-original-src="ba6bd391f3d91fe1===../../images/slide_dunes_dawn.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-light-scrim/85 via-light-scrim/35 to-transparent" aria-hidden="true"></div>
+                <div class="slide-caption relative z-10 w-full max-w-[1360px] mx-auto px-gutter-md md:px-gutter-lg lg:px-page-margin pb-gutter-xl md:pb-12 transition-[opacity,transform] duration-caption-enter ease-caption-enter opacity-100 translate-y-0">
+                  <div class="max-w-2xl flex flex-col gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-inverse-on-surface/90">Plate 01 · Namib Desert</span>
+                    <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">Namib Dawn Ridge</h1>
+                    <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-inverse-on-surface max-w-prose text-pretty">First light dividing wind-carved terracotta dunes along the Atlantic coast.</p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 2 -->
+              <article role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true" class="relative w-full shrink-0 min-h-[440px] sm:min-h-[520px] lg:min-h-[640px] flex items-end overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrADpJcdBIGBKXW2zMFt4ZrYcN5tzQruqZhf7YzNYzmyrhN9lRiqnYlcvvgKaY7OzjVf4fAC_mQK1J6etF5OyREBBjw8snNJTvhVkO0Y-2mFBPeUOWBBNdYpghljZ6SVNm4C0f4ZC6Kicae-p7yssInNUWkRIsh8b6nUFrOA4h0cHi-ksVWY6DBFAyuoKpF1ZOFOXKbt7JTGb3w1pPGXgVigGWzonqN2AAwCPPulGCrQw6ZYjmk7zB8erd3I" alt="Dramatic shaft of golden sunlight inside a sculpted red sandstone slot canyon" loading="lazy" decoding="async" class="slide-image absolute inset-0 w-full h-full object-cover scale-105 transition-transform duration-slide-transition ease-slide-transition" data-stitch-original-src="e5db15d33e0f2530===../../images/slide_canyon_light.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-light-scrim/85 via-light-scrim/35 to-transparent" aria-hidden="true"></div>
+                <div class="slide-caption relative z-10 w-full max-w-[1360px] mx-auto px-gutter-md md:px-gutter-lg lg:px-page-margin pb-gutter-xl md:pb-12 transition-[opacity,transform] duration-caption-enter ease-caption-enter opacity-0 translate-y-3">
+                  <div class="max-w-2xl flex flex-col gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-inverse-on-surface/90">Plate 02 · Colorado Plateau</span>
+                    <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">Antelope Shaft</h2>
+                    <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-inverse-on-surface max-w-prose text-pretty">Noon sunlight slicing through sculpted red sandstone walls in northern Arizona.</p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 3 -->
+              <article role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true" class="relative w-full shrink-0 min-h-[440px] sm:min-h-[520px] lg:min-h-[640px] flex items-end overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAA-_iaoSaGPGOoFDJUpri-ald1NMF0P6k6Yw-2BSE34QE8K7nQ0VziMJFYI8DQqG0ZQIT7We37h2M2Lhke1n2CMwFjarTFX7i4ZEVmZS95jft0DP_oxWoYx_XLTRHIAv-HUyaHqYUymA264u0ACi0PWZ4O82JGpi8YDgE8h4VQ6m4AEyyc86LnK7kXs0x8YPI2DD-uHMLKdFHvK-zNxa-5lalYm6gtZHKklLC_yQNDz8P8zyh1Wjt3GQ" alt="Geometric hexagonal salt flats reflecting twilight mist and amber sunset" loading="lazy" decoding="async" class="slide-image absolute inset-0 w-full h-full object-cover scale-105 transition-transform duration-slide-transition ease-slide-transition" data-stitch-original-src="ac17138bb025038d===../../images/slide_salt_flats.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-light-scrim/85 via-light-scrim/35 to-transparent" aria-hidden="true"></div>
+                <div class="slide-caption relative z-10 w-full max-w-[1360px] mx-auto px-gutter-md md:px-gutter-lg lg:px-page-margin pb-gutter-xl md:pb-12 transition-[opacity,transform] duration-caption-enter ease-caption-enter opacity-0 translate-y-3">
+                  <div class="max-w-2xl flex flex-col gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-inverse-on-surface/90">Plate 03 · Bolivian Altiplano</span>
+                    <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">Uyuni Horizon</h2>
+                    <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-inverse-on-surface max-w-prose text-pretty">Twilight reflections across vast geometric salt polygons on the high plateau.</p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 4 -->
+              <article role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true" class="relative w-full shrink-0 min-h-[440px] sm:min-h-[520px] lg:min-h-[640px] flex items-end overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCuAFSju_Mjqpjf69ywNqUX5bNH7is-S7_yeDMuhtDhd8MhFfz9eQHtBfP60C7H6muUfKsyT54hCfRukGF85OfZnTKK9U5VhTVAY02N4qZiFIPpOd8NyskSoA94J6DFo4tug3VEnCHpnmp4tDI9ItJ69w7-RewrF8ud5HN5lfq9mKEnxkcXgcOHWxPawFQ_Y6V_lhSPxKkFbiURhYwpqkx5XNTUPJM49rfQJYi8g7HvW9e3b44QaxiILiBYbJup" alt="Towering weathered sandstone monolith rising from dark volcanic gravel plains at blue hour" loading="lazy" decoding="async" class="slide-image absolute inset-0 w-full h-full object-cover scale-105 transition-transform duration-slide-transition ease-slide-transition" data-stitch-original-src="d397ae7c8428ba91===../../images/slide_basalt_monolith.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-light-scrim/85 via-light-scrim/35 to-transparent" aria-hidden="true"></div>
+                <div class="slide-caption relative z-10 w-full max-w-[1360px] mx-auto px-gutter-md md:px-gutter-lg lg:px-page-margin pb-gutter-xl md:pb-12 transition-[opacity,transform] duration-caption-enter ease-caption-enter opacity-0 translate-y-3">
+                  <div class="max-w-2xl flex flex-col gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-inverse-on-surface/90">Plate 04 · High Desert</span>
+                    <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">Sentinel Monolith</h2>
+                    <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-inverse-on-surface max-w-prose text-pretty">Weathered sandstone spire rising above dark volcanic gravel plains at blue hour.</p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 5 -->
+              <article role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true" class="relative w-full shrink-0 min-h-[440px] sm:min-h-[520px] lg:min-h-[640px] flex items-end overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB372HtD359UuyYYWQ3s0QzwCDyLWcYeIZ2WGG4Pcv5L04x1Oad-mbv6NRMhyjrRMdGKxukgYfLQ_zHn8tFiIxsKyN6X0H0uGXoMeg9C4Nm1V4TayWmJWmJjHMSD21wAxfKXnxGzTBQgwLYmFd--mZ5j5vqZuYV73wLsooyuTT2JlEhsexosb1GOEH11YdxTJulyxP5eGBR3P09_nAr5uCZcnt7A9322n1dk8x_KiIU7wVnEo7Gd4YykbG2-Q" alt="High-altitude mineral lagoon in the Atacama Desert reflecting warm rust-colored Andean foothills" loading="lazy" decoding="async" class="slide-image absolute inset-0 w-full h-full object-cover scale-105 transition-transform duration-slide-transition ease-slide-transition" data-stitch-original-src="281dc999e5c0f621===../../images/slide_atacama_lagoon.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-light-scrim/85 via-light-scrim/35 to-transparent" aria-hidden="true"></div>
+                <div class="slide-caption relative z-10 w-full max-w-[1360px] mx-auto px-gutter-md md:px-gutter-lg lg:px-page-margin pb-gutter-xl md:pb-12 transition-[opacity,transform] duration-caption-enter ease-caption-enter opacity-0 translate-y-3">
+                  <div class="max-w-2xl flex flex-col gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-inverse-on-surface/90">Plate 05 · Atacama Altiplano</span>
+                    <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">Miscanti Reflection</h2>
+                    <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-inverse-on-surface max-w-prose text-pretty">Still mineral lagoon mirroring rust-ochre Andean slopes before dusk.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Fullscreen Trigger -->
+            <div class="absolute top-gutter-md right-gutter-md md:top-gutter-lg md:right-gutter-lg z-20">
+              <button id="open-fullscreen-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="View image in fullscreen" class="inline-flex items-center justify-center w-10 h-10 md:w-11 md:h-11 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface border border-light-outline-variant hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary hover:scale-105 active:scale-95 transition-[colors,transform] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">open_in_full</span>
+              </button>
+            </div>
+
+            <!-- Previous & Next Navigation Arrows -->
+            <div class="absolute inset-y-0 left-0 right-0 flex items-center justify-between px-gutter-md md:px-gutter-lg lg:px-page-margin pointer-events-none z-20">
+              <button id="prev-slide-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Previous slide" class="pointer-events-auto inline-flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface border border-light-outline-variant hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary hover:scale-105 active:scale-95 transition-[colors,transform] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+              </button>
+              <button id="next-slide-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Next slide" class="pointer-events-auto inline-flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface border border-light-outline-variant hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary hover:scale-105 active:scale-95 transition-[colors,transform] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pagination Dots Below the Slider -->
+          <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-lg lg:px-page-margin pt-gutter-md flex items-center justify-between gap-gutter-md">
+            <span id="slide-counter" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">01 / 05</span>
+
+            <div id="pagination-dots" role="group" aria-label="Slide controls" class="flex items-center justify-center gap-gutter-sm">
+              <button type="button" data-slide-index="0" aria-label="Slide 1" aria-current="true" class="pagination-dot w-6 h-2 rounded-full bg-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"></button>
+              <button type="button" data-slide-index="1" aria-label="Slide 2" aria-current="false" class="pagination-dot w-2 h-2 rounded-full bg-light-outline-variant hover:bg-light-on-surface-variant transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"></button>
+              <button type="button" data-slide-index="2" aria-label="Slide 3" aria-current="false" class="pagination-dot w-2 h-2 rounded-full bg-light-outline-variant hover:bg-light-on-surface-variant transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"></button>
+              <button type="button" data-slide-index="3" aria-label="Slide 4" aria-current="false" class="pagination-dot w-2 h-2 rounded-full bg-light-outline-variant hover:bg-light-on-surface-variant transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"></button>
+              <button type="button" data-slide-index="4" aria-label="Slide 5" aria-current="false" class="pagination-dot w-2 h-2 rounded-full bg-light-outline-variant hover:bg-light-on-surface-variant transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"></button>
+            </div>
+
+            <button id="autoplay-toggle" type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+              <span id="autoplay-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">pause</span>
+              <span id="autoplay-label" data-design-text-token="label-sm">Auto</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Curated Gallery Index -->
+      <section id="gallery" class="border-t border-light-outline-variant bg-light-surface-container-low py-gutter-xl lg:py-section">
+        <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-lg lg:px-page-margin">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Selected Plates</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Gallery Index</h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty">Select any plate below to bring it into focus in the primary slider.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-lg items-stretch">
+            <button type="button" data-jump-slide="0" class="gallery-card group text-left bg-light-surface-container-lowest border border-accent rounded p-gutter-sm flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary h-full">
+              <div class="w-full aspect-[16/10] overflow-hidden rounded-sm bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwvp1q-DxPRJISTN2hwS4ZXRSKztGHZyZT50dk9XgikHfkuHrHQyyyoe1xEgCNY0liefly0bdHRWQsDdXZMf-ziUJUBSsi_F-ubTNb0NqCacr2PaaAOwDbldGzLYZxeCrOJlcXDpT98XxTFWlCKi-9ULfjLnMLTokh6jpBBXLmZl5hBkYubbXRFJGAtt_PsuZHGaNyml68LVd1bh_Azazy-x_qfrXZryKmNp1mkARqbgCUhcwWt6MA8w" alt="Namib Dawn Ridge thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-slide-transition ease-slide-transition" data-stitch-original-src="ba6bd391f3d91fe1===../../images/slide_dunes_dawn.jpg">
+              </div>
+              <div class="flex items-baseline justify-between gap-gutter-sm px-gutter-xs pb-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Namib Dawn Ridge</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">01</span>
+              </div>
+            </button>
+
+            <button type="button" data-jump-slide="1" class="gallery-card group text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary h-full">
+              <div class="w-full aspect-[16/10] overflow-hidden rounded-sm bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrADpJcdBIGBKXW2zMFt4ZrYcN5tzQruqZhf7YzNYzmyrhN9lRiqnYlcvvgKaY7OzjVf4fAC_mQK1J6etF5OyREBBjw8snNJTvhVkO0Y-2mFBPeUOWBBNdYpghljZ6SVNm4C0f4ZC6Kicae-p7yssInNUWkRIsh8b6nUFrOA4h0cHi-ksVWY6DBFAyuoKpF1ZOFOXKbt7JTGb3w1pPGXgVigGWzonqN2AAwCPPulGCrQw6ZYjmk7zB8erd3I" alt="Antelope Shaft thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-slide-transition ease-slide-transition" data-stitch-original-src="e5db15d33e0f2530===../../images/slide_canyon_light.jpg">
+              </div>
+              <div class="flex items-baseline justify-between gap-gutter-sm px-gutter-xs pb-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Antelope Shaft</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">02</span>
+              </div>
+            </button>
+
+            <button type="button" data-jump-slide="2" class="gallery-card group text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary h-full">
+              <div class="w-full aspect-[16/10] overflow-hidden rounded-sm bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAA-_iaoSaGPGOoFDJUpri-ald1NMF0P6k6Yw-2BSE34QE8K7nQ0VziMJFYI8DQqG0ZQIT7We37h2M2Lhke1n2CMwFjarTFX7i4ZEVmZS95jft0DP_oxWoYx_XLTRHIAv-HUyaHqYUymA264u0ACi0PWZ4O82JGpi8YDgE8h4VQ6m4AEyyc86LnK7kXs0x8YPI2DD-uHMLKdFHvK-zNxa-5lalYm6gtZHKklLC_yQNDz8P8zyh1Wjt3GQ" alt="Uyuni Horizon thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-slide-transition ease-slide-transition" data-stitch-original-src="ac17138bb025038d===../../images/slide_salt_flats.jpg">
+              </div>
+              <div class="flex items-baseline justify-between gap-gutter-sm px-gutter-xs pb-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Uyuni Horizon</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">03</span>
+              </div>
+            </button>
+
+            <button type="button" data-jump-slide="3" class="gallery-card group text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary h-full">
+              <div class="w-full aspect-[16/10] overflow-hidden rounded-sm bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCuAFSju_Mjqpjf69ywNqUX5bNH7is-S7_yeDMuhtDhd8MhFfz9eQHtBfP60C7H6muUfKsyT54hCfRukGF85OfZnTKK9U5VhTVAY02N4qZiFIPpOd8NyskSoA94J6DFo4tug3VEnCHpnmp4tDI9ItJ69w7-RewrF8ud5HN5lfq9mKEnxkcXgcOHWxPawFQ_Y6V_lhSPxKkFbiURhYwpqkx5XNTUPJM49rfQJYi8g7HvW9e3b44QaxiILiBYbJup" alt="Sentinel Monolith thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-slide-transition ease-slide-transition" data-stitch-original-src="d397ae7c8428ba91===../../images/slide_basalt_monolith.jpg">
+              </div>
+              <div class="flex items-baseline justify-between gap-gutter-sm px-gutter-xs pb-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sentinel Monolith</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">04</span>
+              </div>
+            </button>
+
+            <button type="button" data-jump-slide="4" class="gallery-card group text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary h-full sm:col-span-2 lg:col-span-1">
+              <div class="w-full aspect-[16/10] sm:aspect-[32/10] lg:aspect-[16/10] overflow-hidden rounded-sm bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB372HtD359UuyYYWQ3s0QzwCDyLWcYeIZ2WGG4Pcv5L04x1Oad-mbv6NRMhyjrRMdGKxukgYfLQ_zHn8tFiIxsKyN6X0H0uGXoMeg9C4Nm1V4TayWmJWmJjHMSD21wAxfKXnxGzTBQgwLYmFd--mZ5j5vqZuYV73wLsooyuTT2JlEhsexosb1GOEH11YdxTJulyxP5eGBR3P09_nAr5uCZcnt7A9322n1dk8x_KiIU7wVnEo7Gd4YykbG2-Q" alt="Miscanti Reflection thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-slide-transition ease-slide-transition" data-stitch-original-src="281dc999e5c0f621===../../images/slide_atacama_lagoon.jpg">
+              </div>
+              <div class="flex items-baseline justify-between gap-gutter-sm px-gutter-xs pb-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Miscanti Reflection</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">05</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="border-t border-light-outline-variant bg-light-surface py-gutter-xl lg:py-section">
+        <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-lg lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">About the Archive</span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">Mineral light, framed with restraint.</h2>
+          </div>
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md max-w-prose">
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty">
+              Solstice Archive documents arid geographies at the brief threshold between shadow and direct sun. Every plate is exposed on medium-format film without artificial grading, preserving the natural dialogue between warm sandstone and cool atmospheric haze.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Exhibition prints are produced on archival cotton rag in editions of twelve, accompanied by field coordinates and solar elevation notes.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="border-t border-light-outline-variant bg-light-surface-container-low py-gutter-xl">
+      <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-lg lg:px-page-margin flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Solstice Archive Studio</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Print inquiries &amp; curatorial licensing: studio@solsticearchive.org</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <a href="mailto:studio@solsticearchive.org" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Request Catalog</span>
+          </a>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">© 2026 Solstice Archive</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div id="fullscreen-modal" role="dialog" aria-modal="true" aria-labelledby="fullscreen-title" hidden class="fixed inset-0 z-50 bg-dark-background/95 text-dark-on-background flex flex-col justify-between p-gutter-md md:p-gutter-xl">
+    <div class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span id="fullscreen-counter" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">01 / 05</span>
+        <span id="fullscreen-plate" class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant">Plate 01 · Namib Desert</span>
+      </div>
+      <button id="close-fullscreen-btn" type="button" aria-label="Close fullscreen view" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary hover:scale-105 active:scale-95 transition-[colors,transform] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div id="fullscreen-stage" class="relative flex-1 flex items-center justify-center my-gutter-md overflow-hidden">
+      <button id="fullscreen-prev-btn" type="button" aria-label="Previous image in fullscreen" class="absolute left-0 md:left-gutter-md z-10 inline-flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full bg-dark-surface-container-high/90 text-dark-on-surface border border-dark-outline-variant hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary hover:scale-105 active:scale-95 transition-[colors,transform] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+      </button>
+
+      <img id="fullscreen-image" src="https://lh3.googleusercontent.com/aida/ALJJyrDwvp1q-DxPRJISTN2hwS4ZXRSKztGHZyZT50dk9XgikHfkuHrHQyyyoe1xEgCNY0liefly0bdHRWQsDdXZMf-ziUJUBSsi_F-ubTNb0NqCacr2PaaAOwDbldGzLYZxeCrOJlcXDpT98XxTFWlCKi-9ULfjLnMLTokh6jpBBXLmZl5hBkYubbXRFJGAtt_PsuZHGaNyml68LVd1bh_Azazy-x_qfrXZryKmNp1mkARqbgCUhcwWt6MA8w" alt class="max-h-[75vh] max-w-full w-auto object-contain rounded border border-dark-outline-variant" data-stitch-original-src="ba6bd391f3d91fe1===../../images/slide_dunes_dawn.jpg">
+
+      <button id="fullscreen-next-btn" type="button" aria-label="Next image in fullscreen" class="absolute right-0 md:right-gutter-md z-10 inline-flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full bg-dark-surface-container-high/90 text-dark-on-surface border border-dark-outline-variant hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary hover:scale-105 active:scale-95 transition-[colors,transform] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+      </button>
+    </div>
+
+    <div class="max-w-2xl mx-auto text-center flex flex-col gap-gutter-xs">
+      <h2 id="fullscreen-title" class="font-display text-headline-md text-dark-on-surface text-balance">Namib Dawn Ridge</h2>
+      <p id="fullscreen-subtitle" class="font-body text-body-md text-dark-on-surface-variant text-pretty">First light dividing wind-carved terracotta dunes along the Atlantic coast.</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var track = document.getElementById('slider-track');
+      var slides = Array.prototype.slice.call(track.querySelectorAll('article[role="group"]'));
+      var dots = Array.prototype.slice.call(document.querySelectorAll('.pagination-dot'));
+      var galleryCards = Array.prototype.slice.call(document.querySelectorAll('.gallery-card'));
+      var prevBtn = document.getElementById('prev-slide-btn');
+      var nextBtn = document.getElementById('next-slide-btn');
+      var counter = document.getElementById('slide-counter');
+      var autoplayToggle = document.getElementById('autoplay-toggle');
+      var autoplayIcon = document.getElementById('autoplay-icon');
+      var autoplayLabel = document.getElementById('autoplay-label');
+      var carousel = document.getElementById('hero-carousel');
+
+      var openFullscreenBtn = document.getElementById('open-fullscreen-btn');
+      var fullscreenModal = document.getElementById('fullscreen-modal');
+      var closeFullscreenBtn = document.getElementById('close-fullscreen-btn');
+      var fullscreenStage = document.getElementById('fullscreen-stage');
+      var fullscreenImage = document.getElementById('fullscreen-image');
+      var fullscreenTitle = document.getElementById('fullscreen-title');
+      var fullscreenSubtitle = document.getElementById('fullscreen-subtitle');
+      var fullscreenPlate = document.getElementById('fullscreen-plate');
+      var fullscreenCounter = document.getElementById('fullscreen-counter');
+      var fullscreenPrevBtn = document.getElementById('fullscreen-prev-btn');
+      var fullscreenNextBtn = document.getElementById('fullscreen-next-btn');
+
+      var mobileToggle = document.getElementById('mobile-menu-toggle');
+      var mobileNav = document.getElementById('mobile-nav');
+      var mobileMenuIcon = document.getElementById('mobile-menu-icon');
+      var mobileLinks = Array.prototype.slice.call(document.querySelectorAll('.mobile-nav-link'));
+
+      var currentIndex = 0;
+      var totalSlides = slides.length;
+      var isAutoPlaying = true;
+      var isHovered = false;
+      var isFullscreenOpen = false;
+      var autoTimer = null;
+      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function attachImageFallback(img) {
+        if (!img || img.dataset.fallbackBound) return;
+        img.dataset.fallbackBound = 'true';
+        img.addEventListener('error', function () {
+          if (img.dataset.fallbackApplied) return;
+          img.dataset.fallbackApplied = 'true';
+          var parent = img.parentElement;
+          img.classList.add('opacity-0');
+          if (parent && !parent.querySelector('.image-fallback')) {
+            var fallback = document.createElement('div');
+            fallback.className = 'image-fallback absolute inset-0 bg-gradient-to-br from-light-primary-container to-light-inverse-surface flex flex-col items-center justify-center gap-gutter-xs p-gutter-md text-light-inverse-on-surface';
+            fallback.innerHTML = '<span class="material-symbols-outlined text-headline-md" aria-hidden="true">broken_image</span><span class="font-label text-label-sm">Plate unavailable</span>';
+            parent.insertBefore(fallback, img.nextSibling);
+          }
+        });
+      }
+
+      Array.prototype.slice.call(document.querySelectorAll('img')).forEach(attachImageFallback);
+
+      function syncFullscreen() {
+        var activeSlide = slides[currentIndex];
+        if (!activeSlide) return;
+        var img = activeSlide.querySelector('img');
+        var plateEl = activeSlide.querySelector('[data-design-text-token="label-sm"]');
+        var titleEl = activeSlide.querySelector('[data-design-text-token="display-lg"]');
+        var subEl = activeSlide.querySelector('[data-design-text-token="body-lg"]');
+
+        if (img) {
+          fullscreenImage.src = img.getAttribute('src');
+          fullscreenImage.alt = img.getAttribute('alt') || '';
+        }
+        if (plateEl) fullscreenPlate.textContent = plateEl.textContent;
+        if (titleEl) fullscreenTitle.textContent = titleEl.textContent;
+        if (subEl) fullscreenSubtitle.textContent = subEl.textContent;
+        fullscreenCounter.textContent = String(currentIndex + 1).padStart(2, '0') + ' / ' + String(totalSlides).padStart(2, '0');
+      }
+
+      function openFullscreen() {
+        isFullscreenOpen = true;
+        syncFullscreen();
+        stopAutoplay();
+        fullscreenModal.removeAttribute('hidden');
+        closeFullscreenBtn.focus();
+      }
+
+      function closeFullscreen() {
+        isFullscreenOpen = false;
+        fullscreenModal.setAttribute('hidden', '');
+        startAutoplay();
+        openFullscreenBtn.focus();
+      }
+
+      function updateSlider(index) {
+        currentIndex = (index + totalSlides) % totalSlides;
+        track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+
+        slides.forEach(function (slide, idx) {
+          var isActive = idx === currentIndex;
+          slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+
+          var img = slide.querySelector('.slide-image');
+          if (img) {
+            if (isActive) {
+              img.classList.remove('scale-105');
+              img.classList.add('scale-100');
+            } else {
+              img.classList.remove('scale-100');
+              img.classList.add('scale-105');
+            }
+          }
+
+          var caption = slide.querySelector('.slide-caption');
+          if (caption) {
+            if (isActive) {
+              caption.classList.remove('opacity-0', 'translate-y-3');
+              caption.classList.add('opacity-100', 'translate-y-0');
+            } else {
+              caption.classList.remove('opacity-100', 'translate-y-0');
+              caption.classList.add('opacity-0', 'translate-y-3');
+            }
+          }
+        });
+
+        dots.forEach(function (dot, idx) {
+          var isActive = idx === currentIndex;
+          dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+          if (isActive) {
+            dot.classList.remove('w-2', 'bg-light-outline-variant', 'hover:bg-light-on-surface-variant');
+            dot.classList.add('w-6', 'bg-accent');
+          } else {
+            dot.classList.remove('w-6', 'bg-accent');
+            dot.classList.add('w-2', 'bg-light-outline-variant', 'hover:bg-light-on-surface-variant');
+          }
+        });
+
+        galleryCards.forEach(function (card, idx) {
+          var isActive = idx === currentIndex;
+          if (isActive) {
+            card.classList.remove('border-light-outline-variant');
+            card.classList.add('border-accent');
+          } else {
+            card.classList.remove('border-accent');
+            card.classList.add('border-light-outline-variant');
+          }
+        });
+
+        var formatted = String(currentIndex + 1).padStart(2, '0');
+        var totalFormatted = String(totalSlides).padStart(2, '0');
+        counter.textContent = formatted + ' / ' + totalFormatted;
+
+        if (isFullscreenOpen) {
+          syncFullscreen();
+        }
+      }
+
+      function startAutoplay() {
+        if (prefersReducedMotion || !isAutoPlaying || isHovered || isFullscreenOpen) return;
+        stopAutoplay();
+        autoTimer = setInterval(function () {
+          updateSlider(currentIndex + 1);
+        }, 3000);
+      }
+
+      function stopAutoplay() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      prevBtn.addEventListener('click', function () {
+        updateSlider(currentIndex - 1);
+        startAutoplay();
+      });
+
+      nextBtn.addEventListener('click', function () {
+        updateSlider(currentIndex + 1);
+        startAutoplay();
+      });
+
+      openFullscreenBtn.addEventListener('click', openFullscreen);
+      closeFullscreenBtn.addEventListener('click', closeFullscreen);
+      fullscreenPrevBtn.addEventListener('click', function () {
+        updateSlider(currentIndex - 1);
+      });
+      fullscreenNextBtn.addEventListener('click', function () {
+        updateSlider(currentIndex + 1);
+      });
+
+      fullscreenModal.addEventListener('click', function (e) {
+        if (e.target === fullscreenModal || e.target === fullscreenStage) {
+          closeFullscreen();
+        }
+      });
+
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          var idx = parseInt(dot.getAttribute('data-slide-index'), 10);
+          if (!isNaN(idx)) {
+            updateSlider(idx);
+            startAutoplay();
+          }
+        });
+      });
+
+      galleryCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          var idx = parseInt(card.getAttribute('data-jump-slide'), 10);
+          if (!isNaN(idx)) {
+            updateSlider(idx);
+            startAutoplay();
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+          }
+        });
+      });
+
+      autoplayToggle.addEventListener('click', function () {
+        isAutoPlaying = !isAutoPlaying;
+        autoplayToggle.setAttribute('aria-pressed', isAutoPlaying ? 'true' : 'false');
+        if (isAutoPlaying) {
+          autoplayIcon.textContent = 'pause';
+          autoplayLabel.textContent = 'Auto';
+          startAutoplay();
+        } else {
+          autoplayIcon.textContent = 'play_arrow';
+          autoplayLabel.textContent = 'Paused';
+          stopAutoplay();
+        }
+      });
+
+      carousel.addEventListener('mouseenter', function () {
+        isHovered = true;
+        stopAutoplay();
+      });
+      carousel.addEventListener('mouseleave', function () {
+        isHovered = false;
+        startAutoplay();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && isFullscreenOpen) {
+          closeFullscreen();
+          return;
+        }
+        if (e.key === 'ArrowLeft') {
+          updateSlider(currentIndex - 1);
+          startAutoplay();
+        } else if (e.key === 'ArrowRight') {
+          updateSlider(currentIndex + 1);
+          startAutoplay();
+        }
+      });
+
+      var touchStartX = 0;
+      function bindSwipe(el) {
+        el.addEventListener('touchstart', function (e) {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        el.addEventListener('touchend', function (e) {
+          var touchEndX = e.changedTouches[0].screenX;
+          var diff = touchStartX - touchEndX;
+          if (Math.abs(diff) > 40) {
+            if (diff > 0) {
+              updateSlider(currentIndex + 1);
+            } else {
+              updateSlider(currentIndex - 1);
+            }
+            startAutoplay();
+          }
+        }, { passive: true });
+      }
+      bindSwipe(track);
+      bindSwipe(fullscreenStage);
+
+      mobileToggle.addEventListener('click', function () {
+        var expanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+        mobileToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        if (expanded) {
+          mobileNav.setAttribute('hidden', '');
+          mobileMenuIcon.textContent = 'menu';
+        } else {
+          mobileNav.removeAttribute('hidden');
+          mobileMenuIcon.textContent = 'close';
+        }
+      });
+
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileToggle.setAttribute('aria-expanded', 'false');
+          mobileNav.setAttribute('hidden', '');
+          mobileMenuIcon.textContent = 'menu';
+        });
+      });
+
+      if (prefersReducedMotion) {
+        isAutoPlaying = false;
+        autoplayToggle.setAttribute('aria-pressed', 'false');
+        autoplayIcon.textContent = 'play_arrow';
+        autoplayLabel.textContent = 'Paused';
+      } else {
+        startAutoplay();
+      }
+    })();
+  </script>
+
+
+</body></html>

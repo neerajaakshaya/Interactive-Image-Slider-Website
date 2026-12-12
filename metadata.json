@@ -1,0 +1,6 @@
+{
+  "name": "Solstice Archive",
+  "description": "Editorial desert and mineral photography archive featuring a full-width interactive image slider, curated plate index, and fullscreen lightbox viewer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
